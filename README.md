@@ -10,7 +10,7 @@ Built for [Build with DataHub: The Agent Hackathon](https://datahub.devpost.com/
 
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](./LICENSE)
 
----
+
 
 ## The problem
 
@@ -26,10 +26,22 @@ Today this is handled with spreadsheets, tribal knowledge, and one-off scripts. 
 
 Forget-Me Flow closes that gap with a **human-gated compile loop** grounded in DataHub’s context graph:
 
-```text
- intake ─▶ match ─▶ compile ─▶ trust view ─▶ approve ─▶ sandbox execute
-                                                              │
-                         short-circuit ◀─ writeback ◀─────────┘
+```mermaid
+flowchart LR
+    A[Intake] --> B[Match]
+    B --> C[Compile]
+    C --> D[Trust View]
+    D --> E[Approve]
+    E --> F[Sandbox Execute]
+
+    F --> G[Writeback]
+    G --> H[Short-circuit]
+    H --> B
+
+    %% Optional feedback loop styling
+    F -.-> G
+    G -.-> H
+    H -.-> B
 ```
 
 | Stage | What happens |
@@ -110,9 +122,7 @@ Default `DATAHUB_MODE=fixture` is for offline/CI. **Record the video / live demo
 1. Start DataHub: `datahub docker quickstart` — details in [docs/DATAHUB.md](./docs/DATAHUB.md)
 2. Set `DATAHUB_MODE=gms` and `DATAHUB_GMS_URL=http://localhost:8080` in `.env`
 3. `make emit-datahub` then `make seed` — `seed` polls up to ~60s for search-index lag
-4. On camera / Devpost: GraphQL + Rest.li writeback — not MCP
 
-**Demo video:** sibling kit [`../demo-voice-studio`](../demo-voice-studio) → `make demo-fmf`. See [docs/DEMO_VIDEO.md](./docs/DEMO_VIDEO.md). Packaged copy (if present): [`demo/forget-me-flow-demo.mp4`](./demo/forget-me-flow-demo.mp4).
 
 **Next.js:** `16.2.11` (pinned in `web/package.json`).
 
@@ -161,7 +171,6 @@ Forget-Me Flow/
 ├── runtime/cases/            # git-ignored live compile output
 ├── assets/                   # System Context.png · Component View.png · Architecture.png
 ├── docs/                     # pitch, workflows, deployment, architecture, DataHub
-└── demo/                     # packaged demo MP4 (optional)
 ```
 
 ## Documentation
@@ -173,7 +182,6 @@ Forget-Me Flow/
 | [docs/DEPLOYMENT.md](./docs/DEPLOYMENT.md) | Local + Docker API deploy; DataHub quickstart wiring |
 | [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) | System / component / e2e diagrams (`assets/*.png`), lifecycle, privacy |
 | [docs/DATAHUB.md](./docs/DATAHUB.md) | GMS quickstart, emit, search lag, honest MCP stance |
-| [docs/DEMO_VIDEO.md](./docs/DEMO_VIDEO.md) | Demo MP4 generation via sibling voice studio |
 
 ## Commands
 
