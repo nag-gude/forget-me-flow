@@ -1,0 +1,17 @@
+# Forget-Me Flow API only. DataHub GMS is NOT bundled here — use the official
+# `datahub docker quickstart` (see docs/DATAHUB.md), then point DATAHUB_GMS_URL
+# at http://localhost:8080 and run `make emit-datahub`.
+services:
+  api:
+    image: python:3.12-slim
+    working_dir: /app
+    volumes:
+      - ./:/app
+    command: bash -lc "pip install -r backend/requirements.txt && PYTHONPATH=backend uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      - DEMO_SANDBOX=true
+      # Override in .env for live DataHub: DATAHUB_MODE=gms, DATAHUB_GMS_URL=http://host.docker.internal:8080
